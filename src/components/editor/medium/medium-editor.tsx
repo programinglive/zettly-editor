@@ -18,6 +18,14 @@ export interface MediumEditorProps {
   debug?: boolean;
 }
 
+/**
+ * @zettly-code ZC-ZET-EDITOR-A11Y-04-001
+ * @purpose Medium preset shell composing the bubble toolbar, block inserter, slash menu, and editor surface.
+ * @bug-fix A11Y-04: the editor surface had no visible focus indicator because the ProseMirror outline is suppressed.
+ * @root-cause The preset removes outlines on .ProseMirror and .ProseMirror-focused, leaving keyboard users with only the caret.
+ * @fix The surface wrapper now carries a focus-within ring (focus-within:ring-2 ring-indigo-500/70, rounded-xl) so focus inside the editable content is perceivable while the ProseMirror outline stays suppressed.
+ * @tests presets.test.tsx: surface carries focus-within ring classes (red first, then green).
+ */
 export const MediumEditor: React.FC<MediumEditorProps> = ({
   editor,
   permissions = {},
@@ -60,7 +68,14 @@ export const MediumEditor: React.FC<MediumEditorProps> = ({
       {/* Content Area */}
       <div
         data-zettly-editor-surface=""
-        className={cn("w-full focus:outline-none", editorClassName)}
+        className={cn(
+          "w-full rounded-xl transition-shadow focus:outline-none",
+          // A11Y-04: the ProseMirror outline stays suppressed, so the
+          // surface itself carries the visible focus indicator while the
+          // editable content (or any descendant control) has focus.
+          "focus-within:ring-2 focus-within:ring-indigo-500/70",
+          editorClassName
+        )}
       >
         <EditorContent
           editor={editor}

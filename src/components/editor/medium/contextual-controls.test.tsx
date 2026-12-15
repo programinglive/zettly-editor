@@ -211,6 +211,34 @@ describe("FloatingBlockInserter Component", () => {
     return editor;
   };
 
+  test("has a 44px hit area while keeping the 24px visual circle (A11Y-03)", () => {
+    const mockEditor = createMockEditor(true);
+    const { container } = render(
+      <FloatingBlockInserter editor={mockEditor as unknown as Editor} />
+    );
+
+    act(() => {
+      mockEditor.emit("selectionUpdate");
+    });
+
+    const addBtn = screen.getByRole("button", { name: "Add block" });
+    // The button itself is the hit target: it must meet the 44px guidance.
+    expect(addBtn.className).toContain("h-11");
+    expect(addBtn.className).toContain("w-11");
+
+    // The visible affordance inside stays the small 24px Medium circle.
+    const visual = addBtn.querySelector("[data-zettly-inserter-visual]");
+    expect(visual).toBeTruthy();
+    expect(visual?.className).toContain("h-6");
+    expect(visual?.className).toContain("w-6");
+    expect(visual?.className).toContain("rounded-full");
+
+    // The menu must clear the widened hit area, not overlap the button.
+    fireEvent.click(addBtn);
+    const menu = container.querySelector("[data-zettly-block-menu]");
+    expect(menu?.className).toContain("left-11");
+  });
+
   test("does not render on non-empty paragraph", () => {
     const mockEditor = createMockEditor(false);
     const { container } = render(
