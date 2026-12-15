@@ -39,6 +39,19 @@ describe("Modern Canonical Writing Experience", () => {
     expect(surface?.classList.contains("custom-editor")).toBe(true);
   });
 
+  test("editor surface shows a visible focus-within ring (A11Y-04)", () => {
+    const { container } = render(
+      <ZettlyEditor value="<p>Focus visibility</p>" onChange={() => {}} />
+    );
+
+    const surface = container.querySelector("[data-zettly-editor-surface]");
+    expect(surface).toBeTruthy();
+    // The ProseMirror outline itself stays suppressed; the wrapper carries
+    // the perceivable indicator while any descendant has focus.
+    expect(surface?.className).toContain("focus-within:ring-2");
+    expect(surface?.className).toContain("focus-within:ring-indigo-500");
+  });
+
   test("accepts onJsonChange prop and preserves callback contract", () => {
     const onJsonChange = vi.fn();
     const { container, unmount } = render(

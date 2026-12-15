@@ -30,23 +30,30 @@ component tests, and a 390px viewport check of the example app.
   as a final guard. Covered by the same test file (390px clamp and
   top-flip cases).
 
+### A11Y-03 — Floating block inserter button was 24px
+
+- `FloatingBlockInserter` rendered its `+` button at `h-6 w-6` (24px):
+  above the WCAG 2.5.8 AA minimum, below 44px platform guidance.
+- Fix: the button is now a 44px (`h-11 w-11`) transparent hit area, and
+  the visual circle inside it stays exactly 24px (`h-6 w-6`,
+  `data-zettly-inserter-visual`), so the Medium gutter rhythm is
+  unchanged. Positioning shifts by the extra 10px per side so the
+  visual circle sits where it did before, and the menu offsets
+  (`left-11 top-2.5`) clear the widened hit area. Covered by
+  `contextual-controls.test.tsx`.
+
+### A11Y-04 — Editor surface had no visible focus indicator
+
+- The medium preset removes outlines on `.ProseMirror` and on
+  `.ProseMirror-focused`; keyboard users got a caret but no container
+  indicator.
+- Fix: the surface wrapper (`[data-zettly-editor-surface]`) now carries
+  `focus-within:ring-2 focus-within:ring-indigo-500/70` (rounded-xl),
+  so focus anywhere inside the editable content shows a perceivable
+  ring while the ProseMirror outline itself stays suppressed. Covered
+  by `presets.test.tsx`.
+
 ## Documented, not fixed here
-
-### A11Y-03 — Floating block inserter button is 24px
-
-`FloatingBlockInserter` renders its `+` button at `h-6 w-6` (24px),
-which meets the WCAG 2.5.8 AA minimum but is below 44px platform
-guidance. It is a deliberately small gutter affordance in the Medium
-style; enlarging it changes the visual rhythm for every consumer, so it
-needs a design decision rather than a drive-by fix.
-
-### A11Y-04 — Editor surface has no visible focus indicator
-
-The medium preset removes outlines on `.ProseMirror` and on
-`.ProseMirror-focused`. Keyboard users get a caret, but no container
-focus ring distinguishes the focused editor. A `focus-within` ring on
-the surface wrapper is the likely follow-up; it changes preset chrome
-for all consumers and should be reviewed as its own change.
 
 ### A11Y-05 — Shared Button icon variant is 36px
 
