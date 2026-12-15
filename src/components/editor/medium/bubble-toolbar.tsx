@@ -25,7 +25,11 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
   allowLinks = true,
 }) => {
   const [isVisible, setIsVisible] = React.useState(false);
-  const [position, setPosition] = React.useState<{ top: number; left: number }>({ top: 0, left: 0 });
+  const [position, setPosition] = React.useState<{
+    top: number;
+    left: number;
+    placement: "above" | "below";
+  }>({ top: 0, left: 0, placement: "above" });
   const [isLinkMode, setIsLinkMode] = React.useState(false);
   const [linkUrl, setLinkUrl] = React.useState("");
   const toolbarRef = React.useRef<HTMLDivElement>(null);
@@ -52,11 +56,34 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
       const start = view.coordsAtPos(from);
       const end = view.coordsAtPos(to);
 
-      // Center above selection
-      const left = Math.max(16, (start.left + end.left) / 2);
-      const top = Math.min(start.top, end.top) - 10;
+      // Center above the selection, but keep the whole toolbar inside the
+      // viewport: clamp horizontally by its measured (or widest-content
+      // fallback) width and flip below near the top edge. Without this a
+      // selection near a screen edge pushes the toolbar off-screen, which
+      // is exactly where touch users are most likely to be editing.
+      const center = (start.left + end.left) / 2;
+      const selectionTop = Math.min(start.top, end.top);
+      const selectionBottom = Math.max(
+        start.bottom ?? selectionTop,
+        end.bottom ?? selectionTop
+      );
+      const toolbarWidth = toolbarRef.current?.offsetWidth || 360;
+      const toolbarHeight = toolbarRef.current?.offsetHeight || 56;
+      const halfWidth = toolbarWidth / 2;
+      const viewportWidth =
+        typeof window !== "undefined"
+          ? window.innerWidth
+          : document.documentElement.clientWidth;
+      const minLeft = halfWidth + 8;
+      const maxLeft = Math.max(minLeft, viewportWidth - halfWidth - 8);
+      const left = Math.min(Math.max(center, minLeft), maxLeft);
+      const aboveTop = selectionTop - 10;
 
-      setPosition({ top, left });
+      if (aboveTop - toolbarHeight < 8) {
+        setPosition({ top: selectionBottom + 10, left, placement: "below" });
+      } else {
+        setPosition({ top: aboveTop, left, placement: "above" });
+      }
       setIsVisible(true);
     } catch {
       setIsVisible(false);
@@ -147,10 +174,11 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
         position: "fixed",
         top: `${position.top}px`,
         left: `${position.left}px`,
-        transform: "translate(-50%, -100%)",
+        transform:
+          position.placement === "below" ? "translate(-50%, 0)" : "translate(-50%, -100%)",
       }}
       className={cn(
-        "z-50 flex items-center gap-0.5 rounded-full px-2 py-1 shadow-xl",
+        "z-50 flex max-w-[calc(100vw-2rem)] items-center gap-0.5 overflow-x-auto rounded-full px-2 py-1 shadow-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         "bg-slate-900/95 text-white backdrop-blur-md dark:bg-slate-800/95",
         "border border-slate-700/60 dark:border-slate-600/60",
         "animate-in fade-in zoom-in-95 duration-150 select-none"
@@ -165,13 +193,13 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
             onChange={(e) => setLinkUrl(e.target.value)}
             placeholder="Paste URL (e.g. https://...)"
             aria-label="Link URL input"
-            className="w-48 bg-transparent px-2 py-1 text-xs text-white placeholder-slate-400 focus:outline-none"
+            className="h-11 w-48 shrink-0 bg-transparent px-2 text-xs text-white placeholder-slate-400 focus:outline-none"
           />
           <button
             type="submit"
             onClick={handleApplyLink}
             aria-label="Apply link"
-            className="rounded-full p-1 text-emerald-400 hover:bg-slate-800 hover:text-emerald-300"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-emerald-400 hover:bg-slate-800 hover:text-emerald-300"
           >
             <Check className="h-3.5 w-3.5" />
           </button>
@@ -180,7 +208,7 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
               type="button"
               onClick={handleRemoveLink}
               aria-label="Remove link"
-              className="rounded-full p-1 text-rose-400 hover:bg-slate-800 hover:text-rose-300"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-rose-400 hover:bg-slate-800 hover:text-rose-300"
             >
               <Unlink className="h-3.5 w-3.5" />
             </button>
@@ -189,7 +217,7 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
             type="button"
             onClick={() => setIsLinkMode(false)}
             aria-label="Cancel link editing"
-            className="rounded-full p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-400 hover:bg-slate-800 hover:text-white"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -202,7 +230,7 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
             aria-label="Bold"
             aria-pressed={editor.isActive("bold")}
             className={cn(
-              "rounded-full p-1.5 transition-colors hover:bg-slate-800 hover:text-white",
+              "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-slate-800 hover:text-white",
               editor.isActive("bold") ? "bg-slate-800 text-indigo-400" : "text-slate-300"
             )}
           >
@@ -215,7 +243,7 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
             aria-label="Italic"
             aria-pressed={editor.isActive("italic")}
             className={cn(
-              "rounded-full p-1.5 transition-colors hover:bg-slate-800 hover:text-white",
+              "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-slate-800 hover:text-white",
               editor.isActive("italic") ? "bg-slate-800 text-indigo-400" : "text-slate-300"
             )}
           >
@@ -228,7 +256,7 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
             aria-label="Strikethrough"
             aria-pressed={editor.isActive("strike")}
             className={cn(
-              "rounded-full p-1.5 transition-colors hover:bg-slate-800 hover:text-white",
+              "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-slate-800 hover:text-white",
               editor.isActive("strike") ? "bg-slate-800 text-indigo-400" : "text-slate-300"
             )}
           >
@@ -243,7 +271,7 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
             aria-label="Heading 2"
             aria-pressed={editor.isActive("heading", { level: 2 })}
             className={cn(
-              "rounded-full p-1.5 transition-colors hover:bg-slate-800 hover:text-white",
+              "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-slate-800 hover:text-white",
               editor.isActive("heading", { level: 2 }) ? "bg-slate-800 text-indigo-400" : "text-slate-300"
             )}
           >
@@ -256,7 +284,7 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
             aria-label="Blockquote"
             aria-pressed={editor.isActive("blockquote")}
             className={cn(
-              "rounded-full p-1.5 transition-colors hover:bg-slate-800 hover:text-white",
+              "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-slate-800 hover:text-white",
               editor.isActive("blockquote") ? "bg-slate-800 text-indigo-400" : "text-slate-300"
             )}
           >
@@ -269,7 +297,7 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
             aria-label="Inline Code"
             aria-pressed={editor.isActive("code")}
             className={cn(
-              "rounded-full p-1.5 transition-colors hover:bg-slate-800 hover:text-white",
+              "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-slate-800 hover:text-white",
               editor.isActive("code") ? "bg-slate-800 text-indigo-400" : "text-slate-300"
             )}
           >
@@ -285,7 +313,7 @@ export const BubbleToolbar: React.FC<BubbleToolbarProps> = ({
                 aria-label="Link"
                 aria-pressed={editor.isActive("link")}
                 className={cn(
-                  "rounded-full p-1.5 transition-colors hover:bg-slate-800 hover:text-white",
+                  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-slate-800 hover:text-white",
                   editor.isActive("link") ? "bg-slate-800 text-indigo-400" : "text-slate-300"
                 )}
               >
