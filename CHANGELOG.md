@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+### [1.0.2](https://github.com/programinglive/zettly-editor/compare/v1.0.1...v1.0.2) (2026-12-15)
+
+
+### 🐛 Bug Fixes
+
+* **editor:** widen inserter hit area and add surface focus ring ([bd50f6d](https://github.com/programinglive/zettly-editor/commit/bd50f6d357d5d897e9c690ed6b65aeb8e204c272))
+
 ### [1.0.1](https://github.com/programinglive/zettly-editor/compare/v1.0.0...v1.0.1) (2026-12-15)
 
 
