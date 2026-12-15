@@ -2,6 +2,7 @@
 
 | Version | Release Date | Key Changes |
 |---------|--------------|-------------|
+| 1.0.1 | 2026-12-15 | record npm dev-flag metadata in lockfile (4da1991) |
 | 1.0.0 | 2026-11-15 | See CHANGELOG for details. |
 | 0.4.0 | 2026-11-14 | See CHANGELOG for details. |
 | 0.3.0 | 2026-11-14 | See CHANGELOG for details. |
@@ -20,6 +21,32 @@
 
 
 
+
+
+## 1.0.1 – 🧹 Chores
+
+Released on **2026-12-15**.
+
+- record npm dev-flag metadata in lockfile (4da1991)
+- **editor:** make bubble toolbar targets meet touch minimums (40329cc), closes #17
+- **editor:** remove classic toolbar and make modern contextual UI canonical (2c57dfa)
+- **m5:** freeze v1.0.0 public API contract, scale guard, and SSR guide (66b759e)
+- **cli,deps:** sync CLI --version, move @sentry/react to devDeps, clean M5 docs (30b3d90)
+- **codemod,editor:** ship codemod binary, fix AST edge cases and eslint errors (b078017)
+- **codemod:** add optional typescript@^5 peerDep, runtime guard, and ESM subprocess test (b8f67e7)
+- **website:** sync example site version badges with ZETTLY_EDITOR_VERSION (0d5371e)
+- update README.md, example/src/app.tsx, example/vite.config.ts +13 more (7649092)
+- **website:** text-only branding, page height reduction, and layout consolidation (2b4a336)
+- **m4:** headless document validator, ast codec, and analytics engine (4086baa)
+- **m4:** react editor json interop and comprehensive documentation (31fbfc7)
+- **m4:** standalone headless cli binary and multi-entry distribution (c50a81e)
+- **m4:** structured document schema types and declarative block descriptors (5fdfd53)
+- **website:** professional compact interactive developer website revamp (0542623)
+- **security,ci:** harden publish trigger, add PR CI, and remediate dev dependencies (c44d83e)
+- **ci:** build library before running CLI tests (e96345a)
+- **security:** sanitize prototype pollution keys in document attributes (4c2afe6)
+- **website:** align quickstart snippet and API props table with ZettlyEditorProps (ee35f27)
+- **m2:** implement medium-like clean writing experience and preset architecture (52976fe)
 
 ## 1.0.0
 

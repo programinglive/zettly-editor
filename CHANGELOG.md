@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+### [1.0.1](https://github.com/programinglive/zettly-editor/compare/v1.0.0...v1.0.1) (2026-12-15)
+
+
+### 🧹 Chores
+
+* record npm dev-flag metadata in lockfile ([4da1991](https://github.com/programinglive/zettly-editor/commit/4da19917cb5da9aa8216964423f83b45e3793b9b))
+
+
+### 🐛 Bug Fixes
+
+* **editor:** make bubble toolbar targets meet touch minimums ([40329cc](https://github.com/programinglive/zettly-editor/commit/40329cc477caa2a2976eed982caf012b1dfc65b2)), closes [#17](https://github.com/programinglive/zettly-editor/issues/17)
+
 ## [1.0.0](https://github.com/programinglive/zettly-editor/compare/v0.4.0...v1.0.0) (2026-11-14)
 
 
