@@ -2,6 +2,7 @@
 
 | Version | Release Date | Key Changes |
 |---------|--------------|-------------|
+| 1.0.4 | 2026-12-16 | **editor:** make Button icon size a 44px touch target (A11Y-05) (dafda47), closes #17 |
 | 1.0.3 | 2026-12-16 | **editor:** add shipped-CSS fallback for inserter and focus ring (24122d5) |
 | 1.0.2 | 2026-12-15 | **editor:** widen inserter hit area and add surface focus ring (bd50f6d) |
 | 1.0.1 | 2026-12-15 | record npm dev-flag metadata in lockfile (4da1991) |
@@ -26,6 +27,13 @@
 
 
 
+
+
+## 1.0.4 – 🐛 Bug Fixes
+
+Released on **2026-12-16**.
+
+- **editor:** make Button icon size a 44px touch target (A11Y-05) (dafda47), closes #17
 
 ## 1.0.3 – 🐛 Bug Fixes
 
