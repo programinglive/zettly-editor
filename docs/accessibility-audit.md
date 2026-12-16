@@ -40,7 +40,11 @@ component tests, and a 390px viewport check of the example app.
   unchanged. Positioning shifts by the extra 10px per side so the
   visual circle sits where it did before, and the menu offsets
   (`left-11 top-2.5`) clear the widened hit area. Covered by
-  `contextual-controls.test.tsx`.
+  `contextual-controls.test.tsx`. The same geometry is duplicated in
+  the shipped stylesheet (`zettly-editor.css`) as a fallback for
+  consumers whose Tailwind content does not scan this package's dist
+  (observed in zettly production v1.11.17); covered by
+  `accessibility-fallback-css.test.ts`.
 
 ### A11Y-04 — Editor surface had no visible focus indicator
 
@@ -51,7 +55,8 @@ component tests, and a 390px viewport check of the example app.
   `focus-within:ring-2 focus-within:ring-indigo-500/70` (rounded-xl),
   so focus anywhere inside the editable content shows a perceivable
   ring while the ProseMirror outline itself stays suppressed. Covered
-  by `presets.test.tsx`.
+  by `presets.test.tsx`, with the identical ring duplicated in the
+  shipped stylesheet as a scan-independent fallback (see A11Y-03).
 
 ## Documented, not fixed here
 

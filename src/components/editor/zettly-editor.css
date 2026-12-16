@@ -97,6 +97,44 @@
   background: transparent;
   padding: 0;
   cursor: text;
+  border-radius: 0.75rem;
+}
+
+/*
+ * @zettly-code ZC-ZET-EDITOR-A11Y-CSS-001
+ * @purpose Shipped-CSS fallback for the A11Y-03/A11Y-04 geometry so the
+ * 44px inserter hit area and surface focus ring render even when a
+ * consumer's Tailwind content does not scan this package's dist.
+ * @bug-fix A11Y-03/A11Y-04 styles silently missing in consumers whose
+ * Tailwind config does not include the editor dist (observed in
+ * zettly production v1.11.17).
+ * @root-cause The geometry lived only in Tailwind utility classes in
+ * the JS bundle; unscanned utilities are never generated.
+ * @fix Duplicate the exact geometry in shipped CSS: surface
+ * focus-within ring, 44px inserter button, 24px visual circle, and
+ * menu offsets. Same values as the utilities, so no visual change
+ * when utilities are generated.
+ * @tests accessibility-fallback-css.test.ts shipped-CSS rule assertions.
+ */
+[data-zettly-editor-surface]:focus-within {
+  box-shadow: 0 0 0 2px rgb(99 102 241 / 0.7);
+}
+
+[data-zettly-block-inserter] > button {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+
+[data-zettly-inserter-visual] {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+[data-zettly-block-menu] {
+  left: 2.75rem;
+  top: 0.625rem;
 }
 
 .dark [data-zettly-editor-surface] {
