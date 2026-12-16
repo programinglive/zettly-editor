@@ -58,13 +58,23 @@ component tests, and a 390px viewport check of the example app.
   by `presets.test.tsx`, with the identical ring duplicated in the
   shipped stylesheet as a scan-independent fallback (see A11Y-03).
 
+### A11Y-05 — Shared Button icon variant was 36px
+
+- The shadcn `icon` size was `h-9 w-9` (36px): above the WCAG AA 24px
+  minimum, below 44px guidance. It was deferred because it looked like
+  a shared primitive affecting every consumer surface at once.
+- Usage audit before fixing: there are no `size="icon"` call sites in
+  this package's sources or example, `Button` is not exported from the
+  package index, and the published bundle contains no trace of the
+  variant (tree-shaken). Consumers use their own app-level Button.
+- Fix: `icon` is now `h-11 w-11` (44px), and the previous 36px
+  geometry is preserved as the explicit `icon-sm` size for dense
+  surfaces. Default and `sm` sizes are unchanged. Covered by
+  `button.test.tsx`.
+
 ## Documented, not fixed here
 
-### A11Y-05 — Shared Button icon variant is 36px
-
-The shadcn `icon` variant is `h-9 w-9` (36px): above the WCAG AA 24px
-minimum, below 44px guidance. It is a shared primitive, so changing it
-affects every consumer surface at once; deferred deliberately.
+Nothing outstanding from this audit: A11Y-01 through A11Y-05 are fixed.
 
 ## Already conforming (verified during the audit)
 
